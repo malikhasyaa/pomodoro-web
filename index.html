@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FocusTune — Teman Belajar Pintar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./src/styles/main.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%233B82F6'/%3E%3Cstop offset='100%25' stop-color='%231D4ED8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='34' r='16' stroke='%23FFFFFF' stroke-width='4.5' fill='none'/%3E%3Crect x='26' y='11' width='12' height='4' rx='2' fill='%2393C5FD'/%3E%3Crect x='24' y='30' width='4' height='10' rx='2' fill='%23FFFFFF'/%3E%3Crect x='30' y='25' width='4' height='16' rx='2' fill='%2393C5FD'/%3E%3Crect x='36' y='29' width='4' height='11' rx='2' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+</head>
+<body data-mode="focus">
+  <div id="app" class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="44" height="44" rx="13" fill="currentColor" />
+            <rect x="17.5" y="7.5" width="9" height="3.2" rx="1.6" fill="#FFFFFF" opacity="0.72" />
+            <circle cx="22" cy="24" r="11.2" stroke="#FFFFFF" stroke-width="2.8" />
+            <rect x="16.5" y="21.5" width="2.8" height="6.5" rx="1.4" fill="#FFFFFF" />
+            <rect x="20.6" y="18" width="2.8" height="11.5" rx="1.4" fill="#93C5FD" />
+            <rect x="24.7" y="20.5" width="2.8" height="7.8" rx="1.4" fill="#FFFFFF" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-name-row">
+            <h1 class="brand-name">FocusTune</h1>
+            <span class="brand-tag">Meja Pintar</span>
+          </div>
+          <p id="greetingText" class="brand-greeting">Selamat belajar! Ayo mulai sesi fokusmu.</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="daily-pill" title="Total waktu fokus hari ini">
+          <span class="daily-pill-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" fill="none"><path d="M10 2.5L12.1 7.4L17.4 7.9L13.4 11.4L14.6 16.6L10 13.8L5.4 16.6L6.6 11.4L2.6 7.9L7.9 7.4L10 2.5Z" fill="#F59E0B"/></svg>
+          </span>
+          <span id="dailyMinutesLabel">0 mnt hari ini</span>
+        </div>
+
+        <button id="btnThemeToggle" class="theme-toggle" type="button" aria-label="Ubah tema terang atau gelap" title="Ubah Tema Terang / Gelap">
+          <svg id="iconSun" viewBox="0 0 20 20" fill="none" aria-hidden="true" hidden>
+            <circle cx="10" cy="10" r="3.6" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M10 2.5V4.2M10 15.8V17.5M2.5 10H4.2M15.8 10H17.5M4.7 4.7L5.9 5.9M14.1 14.1L15.3 15.3M15.3 4.7L14.1 5.9M5.9 14.1L4.7 15.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <svg id="iconMoon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M16.2 12.2A6.5 6.5 0 0 1 7.8 3.8A6.5 6.5 0 1 0 16.2 12.2Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <div id="connectionBadge" class="conn-badge conn-connecting" role="status" aria-live="polite">
+          <span class="conn-dot"></span>
+          <span id="connectionLabel">Menghubungkan...</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Dashboard Grid -->
+    <main class="dashboard-grid">
+      <!-- Left Primary Column: Timer + Desk Environment -->
+      <section class="col-primary">
+        <!-- Timer Hero Card -->
+        <article class="card timer-card" id="timerCard">
+          <div class="timer-top">
+            <div class="mode-tabs" role="tablist" aria-label="Mode Timer">
+              <button class="mode-tab is-active" data-mode="focus" role="tab" aria-selected="true" type="button">
+                Fokus
+              </button>
+              <button class="mode-tab" data-mode="short_break" role="tab" aria-selected="false" type="button">
+                Istirahat Pendek
+              </button>
+              <button class="mode-tab" data-mode="long_break" role="tab" aria-selected="false" type="button">
+                Istirahat Panjang
+              </button>
+            </div>
+
+            <button id="btnToggleDurationPanel" class="btn-chip" type="button" aria-expanded="false" aria-controls="durationPanel">
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <circle cx="8" cy="8" r="5.8" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M8 4.8V8.2L10.3 9.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Atur Durasi</span>
+            </button>
+          </div>
+
+          <!-- Inline Duration Settings Panel (Cute Focus Slider Only) -->
+          <div id="durationPanel" class="duration-panel" hidden>
+            <div class="slider-row">
+              <div class="slider-row-head">
+                <div class="slider-label-wrap">
+                  <span class="slider-icon" aria-hidden="true">
+                    <svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="6.5" stroke="currentColor" stroke-width="1.7"/><circle cx="10" cy="10" r="2.2" fill="currentColor"/><path d="M10 1.8V4M10 16V18.2M1.8 10H4M16 10H18.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                  </span>
+                  <span class="slider-title">Durasi Fokus</span>
+                </div>
+                <span id="valFocusMin" class="slider-value">25 mnt</span>
+              </div>
+              <div class="cute-slider-wrap">
+                <input id="inputFocusMin" class="cute-slider" type="range" min="5" max="90" step="1" value="25" aria-label="Durasi Fokus dalam menit" />
+              </div>
+            </div>
+
+            <div class="duration-actions">
+              <span class="duration-hint">Istirahat Pendek (5 mnt) &amp; Panjang (15 mnt) tetap baku</span>
+              <button id="btnResetDurations" class="btn-link" type="button">Reset ke 25 mnt</button>
+            </div>
+          </div>
+
+          <!-- Active Task Banner -->
+          <div class="active-task-bar" id="activeTaskBar">
+            <span class="active-task-dot" aria-hidden="true"></span>
+            <span class="active-task-prefix">Sedang dikerjakan:</span>
+            <strong id="activeTaskName" class="active-task-name">Pilih tugas di daftar kanan</strong>
+          </div>
+
+          <!-- Timer Centerpiece: Mascot + Countdown Ring -->
+          <div class="timer-stage">
+            <div class="mascot-stage" id="mascotStage">
+              <div id="mascotSpeech" class="mascot-speech">Siap fokus bareng Tuni!</div>
+              <div id="mascotContainer" class="mascot-svg-wrap" aria-hidden="true"></div>
+            </div>
+
+            <div class="clock-stage">
+              <div class="ring-wrap">
+                <svg class="progress-ring" viewBox="0 0 220 220" aria-hidden="true">
+                  <circle class="ring-track" cx="110" cy="110" r="96" />
+                  <circle class="ring-fill" id="timerRingFill" cx="110" cy="110" r="96" />
+                </svg>
+                <div class="clock-readout">
+                  <span id="timerStatusPill" class="status-pill">Siap Mulai</span>
+                  <div id="timerDisplay" class="timer-digits">25:00</div>
+                  <div class="session-dots-wrap" aria-label="Progres sesi fokus">
+                    <div id="sessionDots" class="session-dots"></div>
+                    <span id="sessionLabel" class="session-label">Sesi 1 dari 4</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Auto-Pause Alert Banner (hidden unless device sends autoPaused) -->
+          <div id="autoPauseBanner" class="autopause-banner" hidden>
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M10 6V10.5M10 13.5H10.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span>Alat mendeteksi kamu meninggalkan meja — timer dijeda otomatis.</span>
+          </div>
+
+          <!-- Controls -->
+          <div class="timer-controls">
+            <button id="btnResetTimer" class="btn btn-secondary" type="button" title="Reset timer ke awal">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M4.5 10A5.5 5.5 0 1 0 6.2 6L4.5 7.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M4.5 4V7.5H8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Reset</span>
+            </button>
+
+            <button id="btnToggleTimer" class="btn btn-primary btn-hero" type="button">
+              <svg id="iconPlay" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M6.5 4.8L15.2 10L6.5 15.2V4.8Z" fill="currentColor" />
+              </svg>
+              <svg id="iconPause" viewBox="0 0 20 20" fill="none" aria-hidden="true" hidden>
+                <rect x="5.5" y="4.5" width="3.5" height="11" rx="1.2" fill="currentColor" />
+                <rect x="11" y="4.5" width="3.5" height="11" rx="1.2" fill="currentColor" />
+              </svg>
+              <span id="btnToggleTimerText">Mulai Fokus</span>
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <!-- Right Secondary Column: Task Manager -->
+      <aside class="col-secondary">
+        <!-- Task Manager Card -->
+        <section class="card tasks-card" aria-label="Daftar Tugas Belajar">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Daftar Tugas</h2>
+              <p class="section-subtitle">Tersimpan otomatis di browser ini</p>
+            </div>
+            <span id="taskCounterBadge" class="counter-pill">0 / 0</span>
+          </div>
+
+          <!-- Add Task Form -->
+          <form id="addTaskForm" class="task-form" autocomplete="off">
+            <div class="task-input-row">
+              <input
+                id="taskTitleInput"
+                class="task-input"
+                type="text"
+                placeholder="Mau mengerjakan apa hari ini?"
+                maxlength="80"
+                required
+              />
+              <button class="btn-add-task" type="submit" aria-label="Tambah tugas">
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M10 4.5V15.5M4.5 10H15.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+              </button>
+            </div>
+
+            <div class="task-meta-block">
+              <div class="task-meta-row">
+                <div class="stepper-group">
+                  <span class="stepper-label">Target Sesi:</span>
+                  <div class="stepper">
+                    <button type="button" id="btnSessionMinus" class="stepper-btn" aria-label="Kurangi sesi">−</button>
+                    <span id="targetSessionsValue" class="stepper-val">1</span>
+                    <button type="button" id="btnSessionPlus" class="stepper-btn" aria-label="Tambah sesi">+</button>
+                  </div>
+                </div>
+              </div>
+              <p class="helper-explain" id="targetSessionExplain">
+                Butuh berapa sesi fokus untuk tugas ini? (1 sesi = <strong id="focusSessionMinutesNote">25</strong> menit)
+              </p>
+            </div>
+          </form>
+
+          <!-- Task List -->
+          <ul id="taskList" class="task-list" aria-live="polite"></ul>
+
+          <!-- Empty State -->
+          <div id="taskEmptyState" class="empty-state" hidden>
+            <p>Belum ada tugas. Tulis satu tugas kecil untuk mulai!</p>
+          </div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Subtle Toast Notification -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
